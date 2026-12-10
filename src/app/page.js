@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Dumbbell, LogIn, LogOut, Users, CalendarCheck,
   FileText, BellRing, UserPlus, Printer, Send, TrendingUp, CheckCircle2
@@ -74,7 +74,13 @@ function WeightChart({ logs }) {
 }
 
 export default function HomePage() {
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const [todayStr, setTodayStr] = useState("2026-12-11");
+useEffect(() => {
+  const d = new Date().toISOString().slice(0, 10);
+  setTodayStr(d);
+  setForm((f) => ({ ...f, start_date: d }));
+  setProgForm((p) => ({ ...p, log_date: d }));
+}, []);
 
   // Auth
   const [username, setUsername] = useState("");
