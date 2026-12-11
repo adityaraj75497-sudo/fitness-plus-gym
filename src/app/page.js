@@ -189,7 +189,7 @@ export default function HomePage() {
     const u = username.trim().toLowerCase();
     const p = password.trim();
 
-    if (u === "Username" && p === "Password") {
+    if (u === "admin" && p === "admin123") {
       await loadAdminData();
       setLoading(false);
       setRole("admin");
