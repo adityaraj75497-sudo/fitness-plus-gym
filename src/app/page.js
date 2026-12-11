@@ -628,7 +628,7 @@ export default function HomePage() {
     const checkedToday = memberAttendance.some((a) => a.check_in_date === todayStr);
 
     return (
-      <div className="min-h-screen bg-slate-900 text-white p-4 sm:p-6">
+      <div className="min-h-screen gym-bg-dark text-white p-4 sm:p-6">
         {InvoiceModal}
         <div className="max-w-2xl mx-auto space-y-5">
           <div className="bg-slate-800 border border-slate-700 rounded-2xl p-5 flex items-center justify-between gap-3">
@@ -706,7 +706,7 @@ export default function HomePage() {
     const activeProgMember = allMembers.find((m) => m.id === selectedMemberId);
 
     return (
-      <div className="min-h-screen bg-slate-50 p-4 sm:p-6 text-slate-900">
+      <div className="min-h-screen gym-bg-light p-4 sm:p-6 text-slate-900">
         {InvoiceModal}
         {EditModal}
         {RenewModal}
@@ -927,7 +927,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
+    <div className="min-h-screen gym-bg-dark flex items-center justify-center p-4">
       <div className="bg-white w-full max-w-md rounded-2xl p-8 shadow-2xl">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white"><Dumbbell className="w-6 h-6" /></div>
