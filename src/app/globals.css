@@ -24,3 +24,16 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+.gym-bg-dark {
+  background-image: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.82)), url('/gym-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.gym-bg-light {
+  background-image: linear-gradient(rgba(248, 250, 252, 0.86), rgba(248, 250, 252, 0.92)), url('/gym-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
