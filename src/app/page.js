@@ -291,6 +291,18 @@ export default function HomePage() {
       payment_mode: "UPI", start_date: todayStr, height_cm: 170, weight_kg: 70, photo_url: ""
     });
     setStatusMsg(`${newMember.full_name} added! Invoice ${invNo} ready.`);
+    fetch("/api/whatsapp-welcome", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        full_name: newMember.full_name,
+        phone: newMember.phone,
+        plan_name: newMember.plan_name,
+        end_date: newMember.end_date,
+        username: newMember.username,
+        password: newMember.password,
+      }),
+    }).catch(() => {});
     await loadAdminData();
     if (newInv) setSelectedInvoice(newInv);
   }
