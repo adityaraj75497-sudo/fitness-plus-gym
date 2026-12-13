@@ -716,7 +716,7 @@ export default function HomePage() {
           <div className="bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-indigo-600 text-white rounded-xl flex items-center justify-center">
-                <Dumbbell className="w-5 h-5" />
+                <img src="/icon.png" alt="Fitness Plus Gym" className="w-12 h-12 rounded-full object-cover shadow-md border border-amber-400" />
               </div>
               <div>
                 <h1 className="font-extrabold text-base sm:text-lg">{headerTitle}</h1>
@@ -1156,7 +1156,7 @@ export default function HomePage() {
       <div className="bg-white/95 backdrop-blur rounded-3xl max-w-sm w-full p-7 shadow-2xl space-y-5">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 bg-indigo-600 text-white rounded-2xl flex items-center justify-center">
-            <Dumbbell className="w-6 h-6" />
+            <img src="/icon.png" alt="Fitness Plus Gym" className="w-12 h-12 rounded-full object-cover shadow-md border border-amber-400" />
           </div>
           <div>
             <h1 className="text-xl font-extrabold text-slate-900">Fitness Plus Gym</h1>
