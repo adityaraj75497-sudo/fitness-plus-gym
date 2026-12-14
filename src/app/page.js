@@ -1,4 +1,5 @@
 "use client";
+import InvoiceReceiptModal from "../components/InvoiceModal";
 import { useState, useEffect } from "react";
 import {
   Dumbbell, LogIn, LogOut, Users, CalendarCheck,
@@ -578,51 +579,16 @@ export default function HomePage() {
     return left <= 5 || pending > 0;
   });
 
-  const InvoiceModal = selectedInvoice ? (() => {
-    const m = members.find((x) => x.id === selectedInvoice.member_id) || memberProfile;
-    const bName = getBranchName(selectedInvoice.branch_id || m?.branch_id);
-    const bal = Math.max(0, Number(selectedInvoice.amount) - Number(selectedInvoice.paid));
-    return (
-      <div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
-        <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl text-slate-900">
-          <div className="flex justify-between items-start border-b pb-4 mb-4">
-            <div>
-              <h2 className="text-lg font-extrabold text-indigo-700">{bName}</h2>
-              <p className="text-xs text-slate-500">Official Payment Receipt</p>
-            </div>
-            <div className="text-right text-xs">
-              <div className="font-mono font-bold">{selectedInvoice.invoice_no}</div>
-              <div className="text-slate-500">{selectedInvoice.issued_date}</div>
-            </div>
-          </div>
-          <div className="space-y-2 text-sm mb-5">
-            <div className="flex justify-between"><span className="text-slate-500">Member:</span><b>{m?.full_name || "Member"}</b></div>
-            <div className="flex justify-between"><span className="text-slate-500">Plan:</span><b>{selectedInvoice.plan_name}</b></div>
-            <div className="flex justify-between"><span className="text-slate-500">Mode:</span><b>{selectedInvoice.payment_mode}</b></div>
-            <div className="flex justify-between"><span className="text-slate-500">Total Fee:</span><b>₹{selectedInvoice.amount}</b></div>
-            <div className="flex justify-between"><span className="text-slate-500">Paid:</span><b className="text-emerald-600">₹{selectedInvoice.paid}</b></div>
-            <div className="flex justify-between"><span className="text-slate-500">Balance:</span><b className={bal > 0 ? "text-rose-600" : "text-slate-700"}>₹{bal}</b></div>
-          </div>
-          <div className="flex gap-2">
-            <button onClick={() => window.print()} className="flex-1 py-2 bg-slate-900 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1">
-              <Printer className="w-4 h-4" /> Print / PDF
-            </button>
-            {m?.phone && (
-              <button
-                onClick={() => openWhatsApp(m.phone, `Hello ${m.full_name}, Receipt from ${bName}\nInvoice: ${selectedInvoice.invoice_no}\nPlan: ${selectedInvoice.plan_name}\nPaid: Rs.${selectedInvoice.paid}\nBalance: Rs.${bal}`)}
-                className="flex-1 py-2 bg-emerald-600 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1"
-              >
-                <Send className="w-4 h-4" /> WhatsApp
-              </button>
-            )}
-            <button onClick={() => setSelectedInvoice(null)} className="px-4 py-2 bg-slate-200 rounded-xl text-xs font-semibold">Close</button>
-          </div>
-        </div>
-      </div>
-    );
-  })() : null;
+  const InvoiceModal = selectedInvoice ? (
+    <InvoiceReceiptModal
+      invoice={selectedInvoice}
+      member={members.find((x) => x.id === selectedInvoice.member_id) || memberProfile}
+      branch={branches.find((b) => b.id === (selectedInvoice.branch_id || (members.find((x) => x.id === selectedInvoice.member_id) || memberProfile)?.branch_id)) || currentBranch}
+      onClose={() => setSelectedInvoice(null)}
+      onWhatsApp={openWhatsApp}
+    />
+  ) : null;
 
-  // ==================== MEMBER PORTAL ====================
   if (role === "member" && memberProfile) {
     const daysLeft = daysBetween(todayStr, memberProfile.end_date);
     const pending = Math.max(0, Number(memberProfile.plan_amount) - Number(memberProfile.amount_paid));
