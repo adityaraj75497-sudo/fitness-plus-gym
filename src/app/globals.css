@@ -120,3 +120,21 @@ button:active {
   background: rgba(251, 191, 36, 0.45);
   border-radius: 999px;
 }
+
+
+/* MOBILE & LIGHT INPUT FIX */
+.gym-bg-light, .gym-bg-dark {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+}
+.bg-white input:not([type="checkbox"]):not([type="radio"]),
+.bg-white select,
+.bg-white textarea,
+.gym-bg-light input:not([type="checkbox"]):not([type="radio"]),
+.gym-bg-light select,
+.gym-bg-light textarea {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+  color-scheme: light !important;
+}
