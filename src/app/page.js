@@ -704,6 +704,7 @@ export default function HomePage() {
                   ))}
                 </select>
               )}
+              {role !== "member" && (<a href="/expenses" className="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs whitespace-nowrap transition">💰 Profit &amp; Expenses</a>)}
               <button onClick={handleLogout} className="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-semibold flex items-center gap-1">
                 <LogOut className="w-4 h-4" /> Logout
               </button>
