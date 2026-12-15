@@ -178,7 +178,7 @@ export default function ExpensesProfitPage() {
     setSaving(true);
     const { error } = await supabase.from("expenses").insert([
       {
-        branch_id: formBranchId ? Number(formBranchId) : null,
+        branch_id: formBranchId || null,
         title: title.trim(),
         category,
         amount: Number(amount),
