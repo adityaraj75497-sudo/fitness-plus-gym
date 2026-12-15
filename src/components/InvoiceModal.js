@@ -59,13 +59,13 @@ export default function InvoiceReceiptModal({
 
   return (
     <div className={wrapperClass}>
-      <div className="w-full max-w-xl bg-white text-slate-900 rounded-2xl shadow-2xl overflow-hidden border-2 border-amber-500/70 print:shadow-none print:rounded-none print:border print:border-slate-300">
+      <style>{"@media print{@page{size:A4 portrait;margin:10mm}html,body{height:auto!important;max-height:100vh!important;overflow:hidden!important;background:#fff!important;margin:0!important;padding:0!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}body *{visibility:hidden!important}#printable-invoice,#printable-invoice *{visibility:visible!important}#printable-invoice{position:fixed!important;top:0!important;left:0!important;width:100%!important;max-width:100%!important;margin:0!important;box-shadow:none!important;border-radius:0!important}#printable-invoice .no-print,#printable-invoice .no-print *{display:none!important;visibility:hidden!important}}"}</style><div id="printable-invoice" className="w-full max-w-xl bg-white text-slate-900 rounded-2xl shadow-2xl overflow-hidden border-2 border-amber-500/70 print:shadow-none print:rounded-none print:border print:border-slate-300">
         {/* Luxury Dark Navy & Gold Header */}
         <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white p-6 border-b-4 border-amber-500 relative">
           {!isStandalone && onClose && (
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-amber-300 print:hidden"
+              className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-amber-300 no-print"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
@@ -208,7 +208,7 @@ export default function InvoiceReceiptModal({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap gap-3 pt-2 print:hidden">
+          <div className="flex flex-wrap gap-3 pt-2 no-print">
             <button
               onClick={handlePrint}
               className="flex-1 bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition"
