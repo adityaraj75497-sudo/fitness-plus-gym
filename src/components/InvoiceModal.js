@@ -22,7 +22,114 @@ export default function InvoiceReceiptModal({
   const isPaid = dueAmount <= 0;
 
   const handlePrint = () => {
-    window.print();
+    const logoUrl = window.location.origin + "/icon.png";
+    const html = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Invoice ${invoice.invoice_no || ""}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { size: A4 portrait; margin: 12mm; }
+    body { background: #fff; color: #0f172a; padding: 10px; }
+    .card { max-width: 680px; margin: 0 auto; border: 2px solid #f59e0b; border-radius: 14px; overflow: hidden; }
+    .header { background: #020617; color: #fff; padding: 24px; border-bottom: 4px solid #f59e0b; display: flex; align-items: center; gap: 16px; }
+    .logo { width: 68px; height: 68px; border-radius: 50%; border: 2px solid #fbbf24; object-fit: cover; }
+    .title { font-size: 24px; font-weight: 800; color: #fbbf24; letter-spacing: 0.5px; }
+    .branch { font-size: 12px; color: #fde68a; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; margin-top: 2px; }
+    .meta-info { font-size: 12px; color: #cbd5e1; margin-top: 8px; line-height: 1.6; }
+    .body { padding: 24px; }
+    .row-between { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 16px; }
+    .label { font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: 700; letter-spacing: 0.5px; }
+    .inv-no { font-size: 18px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+    .badge { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 2px solid ${isPaid ? "#059669" : "#e11d48"}; color: ${isPaid ? "#047857" : "#be123c"}; background: ${isPaid ? "#ecfdf5" : "#fff1f2"}; }
+    .grid { display: flex; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0; margin-bottom: 20px; font-size: 14px; }
+    thead { background: #0f172a; color: #fbbf24; font-size: 12px; text-transform: uppercase; }
+    th, td { padding: 11px 16px; text-align: left; }
+    th:last-child, td:last-child { text-align: right; }
+    tbody tr { border-top: 1px solid #e2e8f0; }
+    .paid-row { background: #ecfdf5; color: #047857; font-weight: 700; }
+    .due-row { background: ${dueAmount > 0 ? "#fff1f2" : "#f8fafc"}; color: ${dueAmount > 0 ? "#be123c" : "#334155"}; font-weight: 700; }
+    .footer { text-align: center; border-top: 1px dashed #cbd5e1; padding-top: 14px; }
+    .thanks { font-size: 14px; font-weight: 700; color: #0f172a; }
+    .sub { font-size: 11px; color: #64748b; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <img src="${logoUrl}" class="logo" alt="Logo" />
+      <div>
+        <div class="title">FITNESS PLUS GYM</div>
+        <div class="branch">${gymName}</div>
+        <div class="meta-info">
+          <div>📍 ${gymAddress}</div>
+          <div>👤 Owner: <strong>${ownerName}</strong>  |  📞 <strong>+91 ${ownerPhone}</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="row-between">
+        <div>
+          <div class="label">Official Payment Receipt</div>
+          <div class="inv-no">${invoice.invoice_no || "INV-" + invoice.id}</div>
+          <div style="font-size:12px;color:#64748b;margin-top:2px;">Date: <strong>${invoice.issued_date || "-"}</strong></div>
+        </div>
+        <div class="badge">${isPaid ? "✓ PAID IN FULL" : "! BALANCE DUE"}</div>
+      </div>
+      <div class="grid">
+        <div>
+          <div class="label">Billed To</div>
+          <div style="font-size:16px;font-weight:700;margin-top:2px;">${member?.full_name || "Gym Member"}</div>
+          <div style="font-size:12px;color:#475569;margin-top:2px;">Mobile: ${member?.phone || "-"}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="label">Membership Validity</div>
+          <div style="font-weight:600;margin-top:2px;">${member?.start_date || "-"} → ${member?.end_date || "-"}</div>
+          <div style="font-size:12px;color:#475569;margin-top:2px;">Payment Mode: <strong>${invoice.payment_mode || "Cash"}</strong></div>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Description</th><th>Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>${invoice.plan_name || member?.plan_name || "Gym Membership"} Plan</td><td><strong>₹${planAmount.toLocaleString("en-IN")}</strong></td></tr>
+          <tr class="paid-row"><td>Amount Paid</td><td>₹${paidAmount.toLocaleString("en-IN")}</td></tr>
+          <tr class="due-row"><td>Balance Due</td><td>₹${dueAmount.toLocaleString("en-IN")}</td></tr>
+        </tbody>
+      </table>
+      <div class="footer">
+        <div class="thanks">🙏 Thank You for Visiting Fitness Plus Gym!</div>
+        <div class="sub">Stay Strong, Stay Fit • Computer-generated receipt, no signature required.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+    const iframe = document.createElement("iframe");
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow.document;
+    doc.open();
+    doc.write(html);
+    doc.close();
+
+    setTimeout(() => {
+      iframe.contentWindow.focus();
+      iframe.contentWindow.print();
+      setTimeout(() => {
+        if (document.body.contains(iframe)) document.body.removeChild(iframe);
+      }, 1000);
+    }, 400);
   };
 
   const handleWhatsApp = () => {
@@ -54,18 +161,18 @@ export default function InvoiceReceiptModal({
   };
 
   const wrapperClass = isStandalone
-    ? "min-h-screen bg-slate-950 py-6 px-3 flex items-center justify-center print:bg-white print:p-0"
-    : "fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto print:static print:bg-white print:p-0";
+    ? "min-h-screen bg-slate-950 py-6 px-3 flex items-center justify-center"
+    : "fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto";
 
   return (
     <div className={wrapperClass}>
-      <style>{"@media print{@page{size:A4 portrait;margin:10mm}html,body{height:auto!important;max-height:100vh!important;overflow:hidden!important;background:#fff!important;margin:0!important;padding:0!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}body *{visibility:hidden!important}#printable-invoice,#printable-invoice *{visibility:visible!important}#printable-invoice{position:fixed!important;top:0!important;left:0!important;width:100%!important;max-width:100%!important;margin:0!important;box-shadow:none!important;border-radius:0!important}#printable-invoice .no-print,#printable-invoice .no-print *{display:none!important;visibility:hidden!important}}"}</style><div id="printable-invoice" className="w-full max-w-xl bg-white text-slate-900 rounded-2xl shadow-2xl overflow-hidden border-2 border-amber-500/70 print:shadow-none print:rounded-none print:border print:border-slate-300">
+      <div className="w-full max-w-xl bg-white text-slate-900 rounded-2xl shadow-2xl overflow-hidden border-2 border-amber-500/70">
         {/* Luxury Dark Navy & Gold Header */}
         <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white p-6 border-b-4 border-amber-500 relative">
           {!isStandalone && onClose && (
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-amber-300 no-print"
+              className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-amber-300"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
@@ -208,7 +315,7 @@ export default function InvoiceReceiptModal({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap gap-3 pt-2 no-print">
+          <div className="flex flex-wrap gap-3 pt-2">
             <button
               onClick={handlePrint}
               className="flex-1 bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition"
