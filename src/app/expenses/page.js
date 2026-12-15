@@ -13,6 +13,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { supabase } from "../../lib/supabase";
+import ProNav from "../../components/ProNav";
 
 const CATEGORIES = [
   "Rent",
@@ -226,7 +227,8 @@ export default function ExpensesProfitPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white p-4 md:p-8">
+    <ProNav>
+    <div className="p-4 md:p-8">
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
@@ -608,5 +610,6 @@ export default function ExpensesProfitPage() {
         </div>
       </div>
     </div>
-  );
+    </ProNav>
+  );;
 }
