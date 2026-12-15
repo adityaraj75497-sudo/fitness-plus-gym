@@ -39,24 +39,34 @@ export default function ProNav({ children }) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white flex flex-col md:flex-row">
-      {/* Desktop Left Sidebar */}
-      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-slate-900/95 border-r border-slate-800 p-4 z-40">
-        <div className="flex items-center gap-3 pb-4 mb-4 border-b border-slate-800">
-          <img
-            src="/icon.png"
-            alt="Fitness Plus Gym"
-            className="w-11 h-11 rounded-full border-2 border-amber-400 object-cover"
-          />
+    <div className="min-h-screen text-white flex flex-col md:flex-row relative">
+      {/* Luxury Frosted Glass Desktop Sidebar */}
+      <aside className="hidden md:flex md:w-68 md:flex-col md:fixed md:inset-y-0 bg-slate-950/75 backdrop-blur-2xl border-r border-amber-500/15 p-5 z-40 shadow-[4px_0_32px_rgba(0,0,0,0.6)]">
+        {/* Brand Header */}
+        <div className="flex items-center gap-3.5 pb-5 mb-5 border-b border-white/10">
+          <div className="relative">
+            <div className="absolute -inset-0.5 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 blur-[3px] opacity-75" />
+            <img
+              src="/icon.png"
+              alt="Fitness Plus Gym"
+              className="relative w-12 h-12 rounded-full border-2 border-amber-300 object-cover bg-slate-950"
+            />
+          </div>
           <div>
-            <p className="font-extrabold text-amber-400 tracking-wide text-sm">
+            <p className="font-black tracking-wider text-sm bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-500 bg-clip-text text-transparent">
               FITNESS PLUS
             </p>
-            <p className="text-[11px] text-slate-400">Pro Gym Suite</p>
+            <div className="flex items-center gap-1.5 mt-0.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <p className="text-[11px] text-slate-400 font-medium">
+                3 Branches Live
+              </p>
+            </div>
           </div>
         </div>
 
-        <nav className="space-y-1 flex-1 overflow-y-auto">
+        {/* Navigation Links */}
+        <nav className="space-y-1.5 flex-1 overflow-y-auto pr-1">
           {SIDEBAR_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
@@ -64,40 +74,48 @@ export default function ProNav({ children }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
+                className={`group flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                   active
-                    ? "bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20"
-                    : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                    ? "bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300 text-slate-950 font-extrabold shadow-[0_6px_24px_-4px_rgba(245,158,11,0.55)]"
+                    : "text-slate-300 hover:bg-white/5 hover:text-amber-300 border border-transparent hover:border-white/10"
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon
+                  className={`w-4 h-4 transition-transform group-hover:scale-110 ${
+                    active ? "text-slate-950" : "text-slate-400 group-hover:text-amber-400"
+                  }`}
+                />
                 <span>{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="pt-4 border-t border-slate-800 space-y-2">
+        {/* Bottom Utility Actions */}
+        <div className="pt-4 mt-4 border-t border-white/10 space-y-2">
           <Link
             href="/qr"
-            className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-amber-300 bg-slate-800/80 hover:bg-slate-800 transition"
+            className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-500/25 hover:bg-amber-500/20 transition"
           >
             <QrCode className="w-4 h-4" /> Gate QR Posters
           </Link>
           <Link
             href="/"
-            className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-slate-800/40 hover:bg-slate-800 transition"
+            className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 bg-white/5 border border-white/10 hover:bg-white/10 transition"
           >
             <Home className="w-4 h-4" /> Classic / Add Member
           </Link>
+          <p className="text-[10px] text-slate-500 text-center pt-1 tracking-wide">
+            OWNER: DEV NAGAR • +91 9205297568
+          </p>
         </div>
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 md:pl-64 pb-20 md:pb-8">{children}</main>
+      <main className="flex-1 md:pl-68 pb-24 md:pb-10">{children}</main>
 
-      {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 z-50 px-1.5 py-1.5">
+      {/* Floating iOS-Style Glass Mobile Bottom Dock */}
+      <nav className="md:hidden fixed bottom-3 inset-x-3 bg-slate-900/85 backdrop-blur-2xl border border-amber-500/25 rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.85)] z-50 px-1.5 py-1.5">
         <div className="grid grid-cols-5 gap-1">
           {MOBILE_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -106,8 +124,10 @@ export default function ProNav({ children }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition ${
-                  active ? "text-amber-400 bg-slate-800" : "text-slate-400"
+                className={`flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-bold transition-all ${
+                  active
+                    ? "bg-gradient-to-b from-amber-400 to-amber-500 text-slate-950 shadow-md shadow-amber-500/30"
+                    : "text-slate-400 hover:text-white"
                 }`}
               >
                 <Icon className="w-4 h-4 mb-0.5" />
