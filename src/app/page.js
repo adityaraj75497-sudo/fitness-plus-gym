@@ -301,8 +301,24 @@ export default function HomePage() {
     }
   }
 
+  
+  function makeUniqueUsername(name, phone) {
+    const base = (String(name || "member").trim().toLowerCase().split(/\s+/)[0] || "member").replace(/[^a-z0-9]/g, "") || "member";
+    const digits = String(phone || "").replace(/\D/g, "");
+    const suffix = digits.length >= 4 ? digits.slice(-4) : digits;
+    let candidate = base + suffix;
+    let counter = 2;
+    while (members.some((m) => String(m.username || "").toLowerCase() === candidate.toLowerCase())) {
+      candidate = base + suffix + counter;
+      counter++;
+    }
+    return candidate;
+  }
+
   async function handleAddMember(e) {
     e.preventDefault();
+    const finalUsername = makeUniqueUsername(form.full_name, form.phone);
+    const finalPassword = String(form.password || "").trim() || "123";
     setStatusMsg("Saving member...");
     const chosenPlan = plans.find((p) => p.plan_name === form.plan_name) || plans[0] || DEFAULT_PLANS[0];
     const endDate = addMonths(form.start_date, chosenPlan.months);
@@ -318,8 +334,8 @@ export default function HomePage() {
       .insert([{
         full_name: form.full_name.trim(),
         phone: form.phone.trim(),
-        username: form.username.trim().toLowerCase(),
-        password: form.password.trim(),
+        username: finalUsername,
+        password: finalPassword,
         plan_name: form.plan_name,
         plan_amount: Number(form.plan_amount),
         amount_paid: Number(form.amount_paid),
@@ -369,6 +385,21 @@ export default function HomePage() {
       payment_mode: "UPI", start_date: todayStr, height_cm: 170, weight_kg: 70,
       photo_url: "", branch_id: targetBranchId || ""
     });
+    const waDigits = String(newMember.phone || form.phone || "").replace(/\D/g, "");
+    const waPhone = waDigits.length === 10 ? "91" + waDigits : waDigits;
+    if (waPhone) {
+      const loginUrl = window.location.origin;
+      const greetMsg =
+        "🏋️ *Welcome to FITNESS PLUS GYM!* 💪\n\n" +
+        "Hi *" + (newMember.full_name || "Member") + "*,\n" +
+        "Aapki *" + (newMember.plan_name || "Gym") + "* membership start ho gayi hai!\n\n" +
+        "🔑 *Track your membership:*\n" + loginUrl + "\n" +
+        "👤 *Login ID:* " + finalUsername + "\n" +
+        "🔒 *Password:* " + finalPassword + "\n\n" +
+        "📅 *Valid Till:* " + (newMember.end_date || "-") + "\n" +
+        "🙏 _Thanks for joining Fitness Plus Gym!_";
+      window.open("https://wa.me/" + waPhone + "?text=" + encodeURIComponent(greetMsg), "_blank");
+    }
     setStatusMsg(`${newMember.full_name} added! Invoice ${invNo} ready.`);
     fetch("/api/whatsapp-welcome", {
       method: "POST",
@@ -776,8 +807,8 @@ export default function HomePage() {
                       ))}
                     </select>
                   )}
-                  <input required placeholder="Full Name *" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} className="border rounded-xl p-2.5 text-xs" />
-                  <input required placeholder="WhatsApp Phone *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="border rounded-xl p-2.5 text-xs" />
+                  <input required placeholder="Full Name *" value={form.full_name} onChange={(e) => { const v = e.target.value; setForm((prev) => ({ ...prev, full_name: v, username: makeUniqueUsername(v, prev.phone), password: prev.password || "123" })); }} className="border rounded-xl p-2.5 text-xs" />
+                  <input required placeholder="WhatsApp Phone *" value={form.phone} onChange={(e) => { const v = e.target.value; setForm((prev) => ({ ...prev, phone: v, username: makeUniqueUsername(prev.full_name, v), password: prev.password || "123" })); }} className="border rounded-xl p-2.5 text-xs" />
                   <input required placeholder="Member Login ID *" value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} className="border rounded-xl p-2.5 text-xs" />
                   <input required placeholder="Password *" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="border rounded-xl p-2.5 text-xs" />
                   <select
