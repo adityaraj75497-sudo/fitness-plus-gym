@@ -302,6 +302,8 @@ export default function HomePage() {
   }
 
   
+  const [memberSearch, setMemberSearch] = useState("");
+
   function makeUniqueUsername(name, phone) {
     const base = (String(name || "member").trim().toLowerCase().split(/\s+/)[0] || "member").replace(/[^a-z0-9]/g, "") || "member";
     const digits = String(phone || "").replace(/\D/g, "");
@@ -843,9 +845,9 @@ export default function HomePage() {
               </form>
 
               <div className="bg-white/95 backdrop-blur border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-                <div className="p-4 border-b font-bold text-sm">All Registered Members ({visibleMembers.length})</div>
+                <div className="p-4 border-b flex flex-wrap items-center justify-between gap-3"><span className="font-bold text-sm">All Registered Members ({visibleMembers.length})</span><input type="text" value={memberSearch} onChange={(e) => setMemberSearch(e.target.value)} placeholder="🔍 Search name, phone or Login ID..." className="w-full sm:w-72 px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none" /></div>
                 <div className="divide-y">
-                  {visibleMembers.map((m) => {
+                  {visibleMembers.filter((m) => { const q = memberSearch.trim().toLowerCase(); return !q || String(m.full_name || "").toLowerCase().includes(q) || String(m.phone || "").includes(q) || String(m.username || "").toLowerCase().includes(q); }).map((m) => {
                     const checkedIn = visibleAttendance.some((a) => a.member_id === m.id && a.check_in_date === todayStr);
                     const due = Math.max(0, Number(m.plan_amount) - Number(m.amount_paid));
                     return (
