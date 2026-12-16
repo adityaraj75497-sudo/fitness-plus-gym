@@ -391,15 +391,30 @@ export default function HomePage() {
     const waPhone = waDigits.length === 10 ? "91" + waDigits : waDigits;
     if (waPhone) {
       const loginUrl = window.location.origin;
+      const invNoVal = invNo || "-";
+      const branchObj = branches.find((b) => String(b.id) === String(newMember.branch_id));
+      const branchTitle = branchObj?.branch_name || "Fitness Plus Gym";
+      const totalAmt = Number(newMember.plan_amount || 0);
+      const paidAmt = Number(newMember.amount_paid || 0);
+      const dueAmt = Math.max(0, totalAmt - paidAmt);
+      const receiptUrl = loginUrl + "/receipt/" + encodeURIComponent(invNoVal);
       const greetMsg =
-        "🏋️ *Welcome to FITNESS PLUS GYM!* 💪\n\n" +
+        "*FITNESS PLUS GYM* - Welcome & Official Receipt\n\n" +
         "Hi *" + (newMember.full_name || "Member") + "*,\n" +
-        "Aapki *" + (newMember.plan_name || "Gym") + "* membership start ho gayi hai!\n\n" +
-        "🔑 *Track your membership:*\n" + loginUrl + "\n" +
-        "👤 *Login ID:* " + finalUsername + "\n" +
-        "🔒 *Password:* " + finalPassword + "\n\n" +
-        "📅 *Valid Till:* " + (newMember.end_date || "-") + "\n" +
-        "🙏 _Thanks for joining Fitness Plus Gym!_";
+        "Thank you for joining Fitness Plus Gym!\n\n" +
+        "*Invoice No:* " + invNoVal + "\n" +
+        "*Branch:* " + branchTitle + "\n" +
+        "*Plan:* " + (newMember.plan_name || "Gym") + "\n" +
+        "*Total Amount:* Rs." + totalAmt.toLocaleString("en-IN") + "\n" +
+        "*Amount Paid:* Rs." + paidAmt.toLocaleString("en-IN") + "\n" +
+        (dueAmt > 0 ? "*Balance Due:* Rs." + dueAmt.toLocaleString("en-IN") + "\n" : "") +
+        "*Valid Till:* " + (newMember.end_date || "-") + "\n\n" +
+        "*Download / View PDF Receipt:*\n" + receiptUrl + "\n\n" +
+        "*Track your membership:*\n" + loginUrl + "\n" +
+        "*Login ID:* " + finalUsername + "\n" +
+        "*Password:* " + finalPassword + "\n\n" +
+        "*Owner:* Dev Nagar | +91 9205297568\n" +
+        "_Thanks for visiting Fitness Plus Gym!_";
       window.open("https://wa.me/" + waPhone + "?text=" + encodeURIComponent(greetMsg), "_blank");
     }
     setStatusMsg(`${newMember.full_name} added! Invoice ${invNo} ready.`);
