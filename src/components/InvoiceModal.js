@@ -135,24 +135,28 @@ export default function InvoiceReceiptModal({
   const handleWhatsApp = () => {
     const rawPhone = String(member?.phone || "").replace(/\D/g, "");
     const phone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
-    const receiptUrl = `${window.location.origin}/receipt/${encodeURIComponent(
+    const origin = window.location.origin;
+    const receiptUrl = `${origin}/receipt/${encodeURIComponent(
       invoice.invoice_no || invoice.id
     )}`;
 
     const msg =
-      `🏋️ *FITNESS PLUS GYM* — Official Payment Receipt\n\n` +
+      `*FITNESS PLUS GYM* - Official Payment Receipt\n\n` +
       `Hi *${member?.full_name || "Member"}*,\n` +
-      `Thank you for your payment!\n\n` +
-      `📄 *Invoice No:* ${invoice.invoice_no || "-"}\n` +
-      `🏢 *Branch:* ${gymName}\n` +
-      `💪 *Plan:* ${invoice.plan_name || member?.plan_name || "-"}\n` +
-      `💰 *Total Amount:* ₹${planAmount.toLocaleString("en-IN")}\n` +
-      `✅ *Amount Paid:* ₹${paidAmount.toLocaleString("en-IN")}\n` +
-      `${dueAmount > 0 ? `⚠️ *Balance Due:* ₹${dueAmount.toLocaleString("en-IN")}\n` : ""}` +
-      `📅 *Valid Till:* ${member?.end_date || "-"}\n\n` +
-      `📥 *Download / View PDF Receipt:*\n${receiptUrl}\n\n` +
-      `👤 *Owner:* ${ownerName} | 📞 +91 ${ownerPhone}\n` +
-      `🙏 _Thanks for visiting Fitness Plus Gym!_`;
+      `Thank you for joining Fitness Plus Gym!\n\n` +
+      `*Invoice No:* ${invoice.invoice_no || "-"}\n` +
+      `*Branch:* ${gymName}\n` +
+      `*Plan:* ${invoice.plan_name || member?.plan_name || "-"}\n` +
+      `*Total Amount:* Rs.${planAmount.toLocaleString("en-IN")}\n` +
+      `*Amount Paid:* Rs.${paidAmount.toLocaleString("en-IN")}\n` +
+      `${dueAmount > 0 ? `*Balance Due:* Rs.${dueAmount.toLocaleString("en-IN")}\n` : ""}` +
+      `*Valid Till:* ${member?.end_date || "-"}\n\n` +
+      `*Download / View PDF Receipt:*\n${receiptUrl}\n\n` +
+      `*Track your membership:*\n${origin}\n` +
+      `*Login ID:* ${member?.username || "-"}\n` +
+      `*Password:* ${member?.password || "123"}\n\n` +
+      `*Owner:* ${ownerName} | +91 ${ownerPhone}\n` +
+      `_Thanks for visiting Fitness Plus Gym!_`;
 
     window.open(
       `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,
