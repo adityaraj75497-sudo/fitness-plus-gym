@@ -130,6 +130,8 @@ export default function HomePage() {
   const [attendance, setAttendance] = useState([]);
   const [progressLogs, setProgressLogs] = useState([]);
   const [plans, setPlans] = useState(DEFAULT_PLANS);
+  const [allBranchPlans, setAllBranchPlans] = useState([]);
+  const [feeBranchId, setFeeBranchId] = useState("");
 
   const [memberProfile, setMemberProfile] = useState(null);
   const [selectedInvoice, setSelectedInvoice] = useState(null);
@@ -193,7 +195,11 @@ export default function HomePage() {
     setProgressLogs(pRes.data || []);
 
     if (plRes.data && plRes.data.length > 0) {
-      setPlans(plRes.data);
+      setAllBranchPlans(plRes.data);
+        const firstBId = plRes.data.find((x) => x.branch_id)?.branch_id || "";
+        setFeeBranchId((prev) => prev || firstBId);
+        const bPlans = plRes.data.filter((x) => !firstBId || String(x.branch_id) === String(firstBId));
+        setPlans(bPlans.length ? bPlans : DEFAULT_PLANS);
       setForm((prev) => ({
         ...prev,
         plan_name: plRes.data[0].plan_name,
@@ -539,9 +545,13 @@ export default function HomePage() {
     e.preventDefault();
     setStatusMsg("Updating fees...");
     for (const p of plans) {
-      await supabase.from("plan_prices").upsert({
-        plan_name: p.plan_name, months: Number(p.months), amount: Number(p.amount)
-      });
+      const targetBranchId = feeBranchId || (branches[0]?.id || null);
+      const { data: ex } = await supabase.from("plan_prices").select("id").eq("branch_id", targetBranchId).eq("plan_name", pl.plan_name).maybeSingle();
+      if (ex?.id) {
+        await supabase.from("plan_prices").update({ amount: Number(pl.amount), months: Number(pl.months || 1) }).eq("id", ex.id);
+      } else {
+        await supabase.from("plan_prices").insert([{ branch_id: targetBranchId, plan_name: pl.plan_name, months: Number(pl.months || 1), amount: Number(pl.amount) }]);
+      }
     }
     setStatusMsg("Plan fees updated!");
     await loadAdminData(role === "branch_admin" ? currentBranch?.id : "ALL");
@@ -1014,6 +1024,23 @@ export default function HomePage() {
           {tab === "fees" && (
             <form onSubmit={handleSavePlanPrices} className="bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-5 space-y-4 shadow-sm">
               <h2 className="font-bold text-sm">Customize Plan Fees (₹)</h2>
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-slate-600">Select Branch:</span>
+              <select
+                value={feeBranchId}
+                onChange={(e) => {
+                  const bid = e.target.value;
+                  setFeeBranchId(bid);
+                  const bp = allBranchPlans.filter((x) => String(x.branch_id) === String(bid));
+                  setPlans(bp.length ? bp.map((x) => ({ ...x })) : DEFAULT_PLANS.map((x) => ({ ...x, branch_id: bid })));
+                }}
+                className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white text-slate-900"
+              >
+                {branches.map((b) => (
+                  <option key={b.id} value={b.id}>{b.branch_name}</option>
+                ))}
+              </select>
+            </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 {plans.map((p, idx) => (
                   <div key={p.plan_name} className="border rounded-xl p-3 space-y-1.5">
