@@ -239,7 +239,7 @@ export default function HomePage() {
     const p = password.trim();
 
     if (u === "admin" && p === "admin123") {
-      setRole("owner");
+      setRole("owner"); if (typeof window !== "undefined") localStorage.setItem("fp_role", "owner");
       setCurrentBranch(null);
       setActiveBranchId("ALL");
       await loadAdminData("ALL");
@@ -255,7 +255,7 @@ export default function HomePage() {
       .maybeSingle();
 
     if (branchData) {
-      setRole("branch_admin");
+      setRole("branch_admin"); if (typeof window !== "undefined") localStorage.setItem("fp_role", "branch_admin");
       setCurrentBranch(branchData);
       setActiveBranchId(branchData.id);
       await loadAdminData(branchData.id);
@@ -276,12 +276,12 @@ export default function HomePage() {
       return;
     }
     setMemberProfile(memberData);
-    setRole("member");
+    setRole("member"); if (typeof window !== "undefined") localStorage.setItem("fp_role", "member");
     await loadMemberData(memberData);
   }
 
   function handleLogout() {
-    setRole(null);
+    setRole(null); if (typeof window !== "undefined") localStorage.removeItem("fp_role");
     setCurrentBranch(null);
     setActiveBranchId("ALL");
     setMemberProfile(null);
@@ -762,7 +762,7 @@ export default function HomePage() {
                   ))}
                 </select>
               )}
-              {role !== "member" && (<a href="/analytics" className="px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-xs shadow-md">⚡ Pro</a>)}
+              {role === "owner" && (<a href="/analytics" className="px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-xs shadow-md">⚡ Pro</a>)}
               <button onClick={handleLogout} className="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-semibold flex items-center gap-1">
                 <LogOut className="w-4 h-4" /> Logout
               </button>

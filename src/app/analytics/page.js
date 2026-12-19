@@ -13,6 +13,8 @@ import {
 import { supabase } from "../../lib/supabase";
 import ProNav from "../../components/ProNav";
 
+function OwnerGuard({ children }) { const [ok, setOk] = useState(null); useEffect(() => { setOk(localStorage.getItem("fp_role") === "owner"); }, []); if (ok === null) return null; if (!ok) return (<div className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-6 text-center"><h1 className="text-2xl font-extrabold text-amber-400">🔒 Owner Only</h1><p className="text-slate-400 text-sm mt-2">Earnings & Profit sirf Super Owner login pe accessible hain.</p><a href="/" className="mt-5 px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Back to Dashboard</a></div>); return children; }
+/* OWNER_LOCK_CHECK */
 export default function AnalyticsPage() {
   const [branches, setBranches] = useState([]);
   const [members, setMembers] = useState([]);
@@ -217,7 +219,7 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <ProNav>
+    <OwnerGuard><ProNav>
       <div className="max-w-6xl mx-auto p-4 md:p-8 space-y-6">
         {/* Header + Global Search */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -517,6 +519,6 @@ export default function AnalyticsPage() {
           </div>
         </div>
       </div>
-    </ProNav>
+    </ProNav></OwnerGuard>
   );
 }
