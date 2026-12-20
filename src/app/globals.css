@@ -139,85 +139,110 @@ button:active {
   color-scheme: light !important;
 }
 
-
-/* MODERN HOME SCREEN LAYOUT */
+/* OBSIDIAN GOLD HOME REDESIGN */
 .gym-bg-light {
-  background-color: #f1f5f9 !important;
+  min-height: 100vh !important;
+  background-color: #050811 !important;
   background-image:
-    radial-gradient(ellipse 70% 45% at 10% -5%, rgba(99, 102, 241, 0.14), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 95% 0%, rgba(245, 158, 11, 0.14), transparent 55%) !important;
+    radial-gradient(ellipse 85% 45% at 15% -5%, rgba(245, 158, 11, 0.24), transparent 58%),
+    radial-gradient(ellipse 65% 45% at 95% 5%, rgba(99, 102, 241, 0.16), transparent 55%) !important;
   background-attachment: fixed !important;
-  color: #0f172a !important;
-  padding-bottom: 2.5rem;
+  color: #f8fafc !important;
+  padding-bottom: 3rem !important;
 }
 
-.gym-bg-light .bg-white {
-  background: rgba(255, 255, 255, 0.92) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-radius: 20px !important;
-  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+/* Smoked Glass Cards */
+.gym-bg-light .bg-white,
+.gym-bg-light .bg-white\/90,
+.gym-bg-light .bg-white\/95 {
+  background: linear-gradient(160deg, rgba(17, 24, 39, 0.90) 0%, rgba(9, 13, 24, 0.86) 100%) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  border: 1px solid rgba(251, 191, 36, 0.20) !important;
+  border-radius: 22px !important;
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 14px 34px -18px rgba(15, 23, 42, 0.16) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 44px -18px rgba(0, 0, 0, 0.85) !important;
+  color: #f8fafc !important;
 }
 
+/* Crisp White / Silver Typography inside Home Screen */
+.gym-bg-light h1,
+.gym-bg-light h2,
+.gym-bg-light h3,
+.gym-bg-light .text-slate-900,
+.gym-bg-light .text-slate-800 {
+  color: #f8fafc !important;
+  font-family: var(--font-outfit), var(--font-jakarta), sans-serif !important;
+}
+.gym-bg-light .text-slate-700,
+.gym-bg-light .text-slate-600,
+.gym-bg-light .text-slate-500 {
+  color: #cbd5e1 !important;
+}
+.gym-bg-light .text-indigo-700,
+.gym-bg-light .text-indigo-600 {
+  color: #fbbf24 !important;
+}
+
+/* Dark Glass Inputs & Gold Focus Glow */
 .gym-bg-light input:not([type="checkbox"]):not([type="radio"]),
 .gym-bg-light select,
 .gym-bg-light textarea {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
-  border: 1px solid #e2e8f0 !important;
+  background-color: rgba(2, 6, 23, 0.78) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
   border-radius: 14px !important;
-  padding-top: 0.7rem !important;
-  padding-bottom: 0.7rem !important;
-  font-weight: 500 !important;
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
-  transition: all 0.18s ease !important;
+  color-scheme: dark !important;
 }
-
+.gym-bg-light input::placeholder,
+.gym-bg-light textarea::placeholder {
+  color: #64748b !important;
+}
 .gym-bg-light input:focus,
 .gym-bg-light select:focus,
 .gym-bg-light textarea:focus {
-  background-color: #ffffff !important;
-  border-color: #4f46e5 !important;
-  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14) !important;
+  border-color: #fbbf24 !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25) !important;
+  background-color: rgba(2, 6, 23, 0.96) !important;
 }
 
+/* Gold Primary Active Tab & CTA Buttons */
 .gym-bg-light .bg-indigo-600 {
-  background: linear-gradient(135deg, #0f172a 0%, #3730a3 55%, #4f46e5 100%) !important;
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #d97706 100%) !important;
+  color: #020617 !important;
+  font-weight: 800 !important;
   border-radius: 14px !important;
-  box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.55) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 8px 24px -6px rgba(245, 158, 11, 0.55) !important;
 }
 
-.gym-bg-light .bg-indigo-600:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 26px -6px rgba(79, 70, 229, 0.65) !important;
-}
-
-.gym-bg-light h1,
-.gym-bg-light h2 {
-  font-family: var(--font-outfit), var(--font-jakarta), sans-serif !important;
-  letter-spacing: -0.02em !important;
-  color: #0f172a !important;
-}
-
+/* Inactive Tab Pills */
 .gym-bg-light button.bg-white,
 .gym-bg-light a.bg-white {
+  background: rgba(30, 41, 59, 0.78) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
   border-radius: 999px !important;
-  border: 1px solid rgba(15, 23, 42, 0.08) !important;
-  box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.12) !important;
 }
 
-.gym-bg-light .divide-y > div {
-  transition: background-color 0.16s ease;
+/* Dividers & Subtle Hover */
+.gym-bg-light .border-b,
+.gym-bg-light .divide-y > * {
+  border-color: rgba(148, 163, 184, 0.16) !important;
 }
 .gym-bg-light .divide-y > div:hover {
-  background-color: rgba(79, 70, 229, 0.03) !important;
+  background-color: rgba(245, 158, 11, 0.06) !important;
 }
 
-.gym-bg-light img[alt*="Logo"],
+/* Glowing Official Logo */
 .gym-bg-light img[src="/icon.png"] {
-  box-shadow: 0 0 0 2px #f59e0b, 0 8px 18px -6px rgba(245, 158, 11, 0.45) !important;
+  box-shadow: 0 0 0 2px #fbbf24, 0 0 18px rgba(245, 158, 11, 0.45) !important;
+}
+
+/* Logout Pill */
+.gym-bg-light .bg-slate-700,
+.gym-bg-light .bg-slate-800 {
+  background-color: rgba(51, 65, 85, 0.85) !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  border-radius: 999px !important;
 }
