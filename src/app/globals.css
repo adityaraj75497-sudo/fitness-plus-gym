@@ -138,3 +138,86 @@ button:active {
   border-color: #cbd5e1 !important;
   color-scheme: light !important;
 }
+
+
+/* MODERN HOME SCREEN LAYOUT */
+.gym-bg-light {
+  background-color: #f1f5f9 !important;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 10% -5%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 95% 0%, rgba(245, 158, 11, 0.14), transparent 55%) !important;
+  background-attachment: fixed !important;
+  color: #0f172a !important;
+  padding-bottom: 2.5rem;
+}
+
+.gym-bg-light .bg-white {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 14px 34px -18px rgba(15, 23, 42, 0.16) !important;
+}
+
+.gym-bg-light input:not([type="checkbox"]):not([type="radio"]),
+.gym-bg-light select,
+.gym-bg-light textarea {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  padding-top: 0.7rem !important;
+  padding-bottom: 0.7rem !important;
+  font-weight: 500 !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: all 0.18s ease !important;
+}
+
+.gym-bg-light input:focus,
+.gym-bg-light select:focus,
+.gym-bg-light textarea:focus {
+  background-color: #ffffff !important;
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14) !important;
+}
+
+.gym-bg-light .bg-indigo-600 {
+  background: linear-gradient(135deg, #0f172a 0%, #3730a3 55%, #4f46e5 100%) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.gym-bg-light .bg-indigo-600:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -6px rgba(79, 70, 229, 0.65) !important;
+}
+
+.gym-bg-light h1,
+.gym-bg-light h2 {
+  font-family: var(--font-outfit), var(--font-jakarta), sans-serif !important;
+  letter-spacing: -0.02em !important;
+  color: #0f172a !important;
+}
+
+.gym-bg-light button.bg-white,
+.gym-bg-light a.bg-white {
+  border-radius: 999px !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.12) !important;
+}
+
+.gym-bg-light .divide-y > div {
+  transition: background-color 0.16s ease;
+}
+.gym-bg-light .divide-y > div:hover {
+  background-color: rgba(79, 70, 229, 0.03) !important;
+}
+
+.gym-bg-light img[alt*="Logo"],
+.gym-bg-light img[src="/icon.png"] {
+  box-shadow: 0 0 0 2px #f59e0b, 0 8px 18px -6px rgba(245, 158, 11, 0.45) !important;
+}
