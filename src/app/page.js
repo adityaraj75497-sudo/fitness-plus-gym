@@ -309,6 +309,7 @@ export default function HomePage() {
 
   
   const [memberSearch, setMemberSearch] = useState("");
+  const [previewPhoto, setPreviewPhoto] = useState(null);
 
   function makeUniqueUsername(name, phone) {
     const base = (String(name || "member").trim().toLowerCase().split(/\s+/)[0] || "member").replace(/[^a-z0-9]/g, "") || "member";
@@ -1238,6 +1239,37 @@ export default function HomePage() {
           </button>
         </form>
       </div>
-    </div>
+    
+      {previewPhoto && (
+        <div
+          onClick={() => setPreviewPhoto(null)}
+          className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm bg-slate-900 border border-amber-400/50 rounded-3xl overflow-hidden shadow-2xl"
+          >
+            <img
+              src={previewPhoto.url}
+              alt={previewPhoto.name || "Member Photo"}
+              className="w-full max-h-[75vh] object-contain bg-black"
+            />
+            <div className="p-4 flex items-center justify-between gap-3 border-t border-slate-800">
+              <div>
+                <p className="font-bold text-white text-base">{previewPhoto.name}</p>
+                <p className="text-xs text-amber-300">{previewPhoto.phone}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewPhoto(null)}
+                className="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+</div>
   );
 }
