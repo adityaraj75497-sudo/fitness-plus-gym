@@ -577,11 +577,11 @@ export default function HomePage() {
     setStatusMsg("Updating fees...");
     for (const p of plans) {
       const targetBranchId = feeBranchId || (branches[0]?.id || null);
-      const { data: ex } = await supabase.from("plan_prices").select("id").eq("branch_id", targetBranchId).eq("plan_name", pl.plan_name).maybeSingle();
+      const { data: ex } = await supabase.from("plan_prices").select("id").eq("branch_id", targetBranchId).eq("plan_name", p.plan_name).maybeSingle();
       if (ex?.id) {
-        await supabase.from("plan_prices").update({ amount: Number(pl.amount), months: Number(pl.months || 1) }).eq("id", ex.id);
+        await supabase.from("plan_prices").update({ amount: Number(p.amount), months: Number(p.months || 1) }).eq("id", ex.id);
       } else {
-        await supabase.from("plan_prices").insert([{ branch_id: targetBranchId, plan_name: pl.plan_name, months: Number(pl.months || 1), amount: Number(pl.amount) }]);
+        await supabase.from("plan_prices").insert([{ branch_id: targetBranchId, plan_name: p.plan_name, months: Number(p.months || 1), amount: Number(p.amount) }]);
       }
     }
     setStatusMsg("Plan fees updated!");
