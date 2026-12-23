@@ -575,17 +575,35 @@ export default function HomePage() {
   async function handleSavePlanPrices(e) {
     e.preventDefault();
     setStatusMsg("Updating fees...");
-    for (const p of plans) {
-      const targetBranchId = feeBranchId || (branches[0]?.id || null);
-      const { data: ex } = await supabase.from("plan_prices").select("id").eq("branch_id", targetBranchId).eq("plan_name", p.plan_name).maybeSingle();
-      if (ex?.id) {
-        await supabase.from("plan_prices").update({ amount: Number(p.amount), months: Number(p.months || 1) }).eq("id", ex.id);
-      } else {
-        await supabase.from("plan_prices").insert([{ branch_id: targetBranchId, plan_name: p.plan_name, months: Number(p.months || 1), amount: Number(p.amount) }]);
+    try {
+      const targetBranchId = feeBranchId || branches[0]?.id || null;
+      if (!targetBranchId) {
+        setStatusMsg("Error: Pehle branch select karo.");
+        return;
       }
-    }
-    setStatusMsg("Plan fees updated!");
+      for (const item of plans) {
+        const { data: ex } = await supabase
+          .from("plan_prices")
+          .select("id")
+          .eq("branch_id", targetBranchId)
+          .eq("plan_name", item.plan_name)
+          .maybeSingle();
+        if (ex?.id) {
+          const { error: uErr } = await supabase
+            .from("plan_prices")
+            .update({ amount: Number(item.amount || 0), months: Number(item.months || 1) })
+            .eq("id", ex.id);
+          if (uErr) throw new Error(uErr.message);
+        } else {
+          const { error: iErr } = await supabase
+            .from("plan_prices")
+            .insert([{ branch_id: targetBranchId, plan_name: item.plan_name, months: Number(item.months || 1), amount: Number(item.amount || 0) }]);
+          if (iErr) throw new Error(iErr.message);
+        }
+      }
+      setStatusMsg("Plan fees updated!");
     await loadAdminData(role === "branch_admin" ? currentBranch?.id : "ALL");
+    } catch (err) { setStatusMsg("Error: " + (err?.message || "Save failed")); }
   }
 
   async function handleAddProgress(e, targetMemberId) {
