@@ -24,11 +24,7 @@ export default function JoinFreeTrialPage() {
 
   useEffect(() => {
     async function loadBranches() {
-      const { data } = await supabase
-        .from("branches")
-        .select("*")
-        .order("created_at", { ascending: true });
-      const list = data || [];
+      const res = await fetch("/api/public/join"); const json = await res.json(); const list = json.branches || [];
       setBranches(list);
       if (list.length > 0) setSelectedBranchId(String(list[0].id));
     }
@@ -41,18 +37,7 @@ export default function JoinFreeTrialPage() {
     setSubmitting(true);
 
     const today = new Date().toISOString().slice(0, 10);
-    const { error } = await supabase.from("enquiries").insert([
-      {
-        branch_id: selectedBranchId || null,
-        full_name: fullName.trim(),
-        phone: phone.trim(),
-        interested_plan: interestedPlan,
-        source: "Website / Instagram",
-        status: "New",
-        follow_up_date: today,
-        notes: notes.trim() || "Booked Free Trial from /join page",
-      },
-    ]);
+    const res = await fetch("/api/public/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ branch_id: selectedBranchId || null, full_name: fullName.trim(), phone: phone.trim(), interested_plan: interestedPlan, notes: notes.trim() || "Booked Free Trial from /join page" }) }); const json = await res.json(); const error = res.ok ? null : { message: json.error || "Failed" };
 
     setSubmitting(false);
     if (error) {
