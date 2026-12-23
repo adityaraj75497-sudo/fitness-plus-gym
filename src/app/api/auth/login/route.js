@@ -5,7 +5,7 @@ import { createSessionToken, sessionCookieOptions } from "../../../../lib/sessio
 export async function POST(req) {
   try {
     const { username, password } = await req.json();
-    const u = String(username || "").trim();
+    const u = String(username || "").trim().toLowerCase();
     const p = String(password || "");
     if (!u || !p) {
       return NextResponse.json({ error: "Username & password required" }, { status: 400 });

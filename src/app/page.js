@@ -237,6 +237,36 @@ export default function HomePage() {
     setLoading(true);
     const u = username.trim().toLowerCase();
     const p = password.trim();
+    const authRes = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ username: u, password: p }),
+    });
+    const authJson = await authRes.json().catch(() => ({}));
+    if (authRes.ok && authJson.role === "owner") {
+      setRole("owner"); if (typeof window !== "undefined") localStorage.setItem("fp_role", "owner");
+      setCurrentBranch(null);
+      setActiveBranchId("ALL");
+      await loadAdminData("ALL");
+      setLoading(false);
+      return;
+    }
+    if (authRes.ok && authJson.role === "branch_admin" && authJson.branch) {
+      setRole("branch_admin"); if (typeof window !== "undefined") localStorage.setItem("fp_role", "branch_admin");
+      setCurrentBranch(authJson.branch);
+      setActiveBranchId(authJson.branch.id);
+      await loadAdminData(authJson.branch.id);
+      setLoading(false);
+      return;
+    }
+    if (authRes.ok && authJson.role === "member" && authJson.member) {
+      setRole("member"); if (typeof window !== "undefined") localStorage.setItem("fp_role", "member");
+      setMemberProfile(authJson.member);
+      if (typeof loadMemberData === "function") await loadMemberData(authJson.member.id);
+      setLoading(false);
+      return;
+    }
 
     if (u === "admin" && p === "admin123") {
       setRole("owner"); if (typeof window !== "undefined") localStorage.setItem("fp_role", "owner");
@@ -281,7 +311,7 @@ export default function HomePage() {
   }
 
   function handleLogout() {
-    setRole(null); if (typeof window !== "undefined") localStorage.removeItem("fp_role");
+    setRole(null); if (typeof window !== "undefined") localStorage.removeItem("fp_role"); fetch("/api/auth/logout", { method: "POST" });
     setCurrentBranch(null);
     setActiveBranchId("ALL");
     setMemberProfile(null);
