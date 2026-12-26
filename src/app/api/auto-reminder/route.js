@@ -20,9 +20,7 @@ export async function GET(req) {
 
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY
+    process.env.SUPABASE_SERVICE_ROLE_KEY
   );
 
   const today = getISTDateString(0);
@@ -41,7 +39,7 @@ export async function GET(req) {
     if (!m.phone) continue;
     const dueAmt = Math.max(0, Number(m.plan_amount || 0) - Number(m.amount_paid || 0));
     const res = await fetch(
-      `https://graph.facebook.com/v21.0/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`,
+      `https://graph.facebook.com/v25.0/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`,
       {
         method: "POST",
         headers: {
