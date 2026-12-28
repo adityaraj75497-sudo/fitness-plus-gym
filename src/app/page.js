@@ -888,7 +888,7 @@ export default function HomePage() {
                   {role === "owner" && activeBranchId === "ALL" && (
                     <select
                       value={form.branch_id}
-                      onChange={(e) => setForm({ ...form, branch_id: e.target.value })}
+                      onChange={(e) => { const nb = e.target.value; const bp = allBranchPlans.filter((x) => String(x.branch_id) === String(nb)); setForm((prev) => { const m = bp.find((x) => x.plan_name === prev.plan_name) || bp[0]; return m ? { ...prev, branch_id: nb, plan_name: m.plan_name, plan_amount: m.amount, amount_paid: m.amount } : { ...prev, branch_id: nb }; }); }}
                       className="border border-indigo-300 bg-indigo-50 rounded-xl p-2.5 text-xs font-semibold"
                     >
                       {branches.map((b) => (
