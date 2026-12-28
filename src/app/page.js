@@ -908,7 +908,7 @@ export default function HomePage() {
                     }}
                     className="border rounded-xl p-2.5 text-xs"
                   >
-                    {plans.map((p) => (
+                    {((currentBranch?.id && allBranchPlans.some((x) => String(x.branch_id) === String(currentBranch.id))) ? allBranchPlans.filter((x) => String(x.branch_id) === String(currentBranch.id)) : plans).map((p) => (
                       <option key={p.plan_name} value={p.plan_name}>{p.plan_name} — ₹{p.amount}</option>
                     ))}
                   </select>
@@ -1230,7 +1230,7 @@ export default function HomePage() {
                 }}
                 className="w-full border rounded-xl p-2.5 text-xs"
               >
-                {plans.map((p) => <option key={p.plan_name} value={p.plan_name}>{p.plan_name} — ₹{p.amount}</option>)}
+                {((currentBranch?.id && allBranchPlans.some((x) => String(x.branch_id) === String(currentBranch.id))) ? allBranchPlans.filter((x) => String(x.branch_id) === String(currentBranch.id)) : plans).map((p) => <option key={p.plan_name} value={p.plan_name}>{p.plan_name} — ₹{p.amount}</option>)}
               </select>
               <div className="grid grid-cols-2 gap-2">
                 <input type="number" value={renewForm.plan_amount} onChange={(e) => setRenewForm({ ...renewForm, plan_amount: e.target.value })} placeholder="Fee" className="border rounded-xl p-2 text-xs" />
