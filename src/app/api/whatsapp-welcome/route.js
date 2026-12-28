@@ -7,7 +7,7 @@ function formatPhone(phone) {
 
 export async function POST(req) {
   try {
-    const { full_name, phone, plan_name, end_date, username, password } = await req.json();
+    const { full_name, phone, plan_name, end_date, username, password, invoice_no } = await req.json();
     const token = process.env.WHATSAPP_TOKEN;
     const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID;
 
@@ -38,6 +38,12 @@ export async function POST(req) {
                 { type: "text", text: username },
                 { type: "text", text: password },
               ],
+            },
+            {
+              type: "button",
+              sub_type: "url",
+              index: "0",
+              parameters: [{ type: "text", text: String(invoice_no || password || username || "INV") }],
             },
           ],
         },
