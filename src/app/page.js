@@ -454,7 +454,7 @@ export default function HomePage() {
         "*Password:* " + finalPassword + "\n\n" +
         "*Owner:* Dev Nagar | +91 9205297568\n" +
         "_Thanks for visiting Fitness Plus Gym!_";
-      window.open("https://wa.me/" + waPhone + "?text=" + encodeURIComponent(greetMsg), "_blank");
+          // Manual wa.me popup disabled — Official API handles welcome + invoice
     }
     setStatusMsg(`${newMember.full_name} added! Invoice ${invNo} ready.`);
     fetch("/api/whatsapp-welcome", {
@@ -463,6 +463,7 @@ export default function HomePage() {
       body: JSON.stringify({
         full_name: newMember.full_name,
         phone: newMember.phone,
+            invoice_no: invNo,
         plan_name: newMember.plan_name,
         end_date: newMember.end_date,
         username: newMember.username,
