@@ -600,7 +600,18 @@ export default function HomePage() {
           const { error: iErr } = await supabase
             .from("plan_prices")
             .insert([{ branch_id: targetBranchId, plan_name: item.plan_name, months: Number(item.months || 1), amount: Number(item.amount || 0) }]);
-          if (iErr) throw new Error(iErr.message);
+          if (iErr) {
+        if (String(iErr.message || "").toLowerCase().includes("duplicate")) {
+          const { error: fErr } = await supabase
+            .from("plan_prices")
+            .update({ amount: Number(item.amount || 0), months: Number(item.months || 1) })
+            .eq("branch_id", targetBranchId)
+            .eq("plan_name", item.plan_name);
+          if (fErr) throw new Error(fErr.message);
+        } else {
+          throw new Error(iErr.message);
+        }
+      }
         }
       }
       setStatusMsg("Plan fees updated!");
