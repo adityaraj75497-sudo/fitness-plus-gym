@@ -15,7 +15,7 @@ export async function POST(req) {
       return NextResponse.json({ ok: false, error: "WhatsApp keys missing" }, { status: 400 });
     }
 
-    const res = await fetch(`https://graph.facebook.com/v21.0/${phoneId}/messages`, {
+    const res = await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -26,7 +26,7 @@ export async function POST(req) {
         to: formatPhone(phone),
         type: "template",
         template: {
-          name: "gym_welcome",
+          name: "gym_we",
           language: { code: "en" },
           components: [
             {
