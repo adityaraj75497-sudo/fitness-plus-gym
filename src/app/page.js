@@ -815,7 +815,7 @@ export default function HomePage() {
               {role === "owner" && (
                 <select
                   value={activeBranchId}
-                  onChange={(e) => setActiveBranchId(e.target.value)}
+                  onChange={(e) => { const nb = e.target.value; setActiveBranchId(nb); const bp = nb !== "ALL" ? allBranchPlans.filter((x) => String(x.branch_id) === String(nb)) : []; if (bp.length) { setForm((prev) => { const m = bp.find((x) => x.plan_name === prev.plan_name) || bp[0]; return { ...prev, branch_id: nb, plan_name: m.plan_name, plan_amount: m.amount, amount_paid: m.amount }; }); } }}
                   className="border border-indigo-200 bg-indigo-50 text-indigo-800 rounded-xl px-3 py-2 text-xs font-bold"
                 >
                   <option value="ALL">All Branches ({branches.length})</option>
