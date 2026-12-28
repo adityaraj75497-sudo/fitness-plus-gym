@@ -908,7 +908,7 @@ export default function HomePage() {
                     }}
                     className="border rounded-xl p-2.5 text-xs"
                   >
-                    {((currentBranch?.id && allBranchPlans.some((x) => String(x.branch_id) === String(currentBranch.id))) ? allBranchPlans.filter((x) => String(x.branch_id) === String(currentBranch.id)) : plans).map((p) => (
+                    {((() => { const _b = role === "branch_admin" ? currentBranch?.id : (activeBranchId !== "ALL" ? activeBranchId : (form.branch_id || branches[0]?.id)); const _bp = allBranchPlans.filter((x) => String(x.branch_id) === String(_b)); return _bp.length ? _bp : plans; })()).map((p) => (
                       <option key={p.plan_name} value={p.plan_name}>{p.plan_name} — ₹{p.amount}</option>
                     ))}
                   </select>
@@ -1230,7 +1230,7 @@ export default function HomePage() {
                 }}
                 className="w-full border rounded-xl p-2.5 text-xs"
               >
-                {((currentBranch?.id && allBranchPlans.some((x) => String(x.branch_id) === String(currentBranch.id))) ? allBranchPlans.filter((x) => String(x.branch_id) === String(currentBranch.id)) : plans).map((p) => <option key={p.plan_name} value={p.plan_name}>{p.plan_name} — ₹{p.amount}</option>)}
+                {((() => { const _b = role === "branch_admin" ? currentBranch?.id : (activeBranchId !== "ALL" ? activeBranchId : (form.branch_id || branches[0]?.id)); const _bp = allBranchPlans.filter((x) => String(x.branch_id) === String(_b)); return _bp.length ? _bp : plans; })()).map((p) => <option key={p.plan_name} value={p.plan_name}>{p.plan_name} — ₹{p.amount}</option>)}
               </select>
               <div className="grid grid-cols-2 gap-2">
                 <input type="number" value={renewForm.plan_amount} onChange={(e) => setRenewForm({ ...renewForm, plan_amount: e.target.value })} placeholder="Fee" className="border rounded-xl p-2 text-xs" />
