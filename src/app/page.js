@@ -197,13 +197,15 @@ export default function HomePage() {
     if (plRes.data && plRes.data.length > 0) {
       setAllBranchPlans(plRes.data);
         const firstBId = plRes.data.find((x) => x.branch_id)?.branch_id || "";
-        setFeeBranchId((prev) => prev || firstBId);
-        const bPlans = plRes.data.filter((x) => !firstBId || String(x.branch_id) === String(firstBId));
-        setPlans(bPlans.length ? bPlans : DEFAULT_PLANS);
+        const activeBid = (branchFilterId && branchFilterId !== "ALL") ? branchFilterId : (feeBranchId || firstBId);
+        setFeeBranchId((prev) => (branchFilterId && branchFilterId !== "ALL") ? branchFilterId : (prev || firstBId));
+        const bPlans = plRes.data.filter((x) => !activeBid || String(x.branch_id) === String(activeBid));
+        const activePlans = bPlans.length ? bPlans : DEFAULT_PLANS;
+        setPlans(activePlans);
       setForm((prev) => ({
         ...prev,
-        plan_name: plRes.data[0].plan_name,
-        plan_amount: plRes.data[0].amount,
+        plan_name: activePlans[0].plan_name,
+        plan_amount: activePlans[0].amount,
         amount_paid: plRes.data[0].amount,
         branch_id: prev.branch_id || bList[0]?.id || ""
       }));
