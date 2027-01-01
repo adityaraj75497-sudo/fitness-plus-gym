@@ -206,7 +206,7 @@ export default function HomePage() {
         ...prev,
         plan_name: activePlans[0].plan_name,
         plan_amount: activePlans[0].amount,
-        amount_paid: plRes.data[0].amount,
+        amount_paid: activePlans[0].amount,
         branch_id: prev.branch_id || bList[0]?.id || ""
       }));
     } else if (bList[0]?.id) {
