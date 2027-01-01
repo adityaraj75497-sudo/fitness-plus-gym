@@ -32,11 +32,11 @@ export async function POST(req) {
             {
               type: "body",
               parameters: [
-                { type: "text", text: full_name },
-                { type: "text", text: plan_name },
-                { type: "text", text: end_date },
-                { type: "text", text: username },
-                { type: "text", text: password },
+                { type: "text", text: String(full_name || "Member") },
+                { type: "text", text: String(plan_name || "Monthly") },
+                { type: "text", text: String(end_date || "-") },
+                { type: "text", text: String(username || "FP") },
+                { type: "text", text: String(invoice_no || password || username || "INV") },
               ],
             },
             {
